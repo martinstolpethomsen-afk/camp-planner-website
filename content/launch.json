@@ -286,6 +286,62 @@
       "cookieSettings": "Innstillinger for informasjonskapsler",
       "available": "Tilgjengelig i versjon 1",
       "workflowIntro": "Opprett arrangementet, bygg planen og gjennomfør arrangementet i én arbeidsflyt."
+    },
+    "fi": {
+      "label": "JULKAISU 1. MARRASKUUTA 2026",
+      "text": "Pilottikäyttö on avoinna. Varaa esittely tai hae ensimmäisten Camp-Planner-järjestäjien joukkoon.",
+      "demo": "Varaa esittely",
+      "pilot": "Hae pilottikäyttäjäksi",
+      "platform": "Alusta",
+      "solutions": "Ratkaisut",
+      "features": "Toiminnot",
+      "about": "Tietoa meistä",
+      "program": "Pilottiohjelma",
+      "login": "Avaa Camp-Planner",
+      "pricing": "Hinnat",
+      "see": "Katso, miten se toimii",
+      "example": "Tapahtuman esimerkkitiedot",
+      "trust": "Kehitetty kokeneiden urheilutapahtumajärjestäjien kanssa",
+      "experience": "Perustuu aitoon kokemukseen leireistä, seminaareista ja kansainvälisistä urheilutapahtumista.",
+      "soon": "Tulossa pian",
+      "planned": "Suunnitteilla",
+      "statusTitle": "Camp-Planner-versio 1",
+      "status": "Versio 1 on valmis urheilutapahtumiesi suunnitteluun ja toteutukseen.",
+      "priceHeadline": "Ei tilausmaksua. Maksa vain ilmoittautuneista osallistujista.",
+      "price": "2 €* ilmoittautunutta osallistujaa kohden",
+      "support": "Julkaisuhinta koskee tapahtumia, joissa on enintään 100 ilmoittautunutta osallistujaa. Suunnitteletko suurempaa tapahtumaa? Ota yhteyttä yksilöllistä hinnoittelua varten.",
+      "footnote": "* Arvonlisävero lisätään tarvittaessa. Määräaikainen julkaisutarjous.",
+      "planNote": "Club, Federation ja Enterprise kuvaavat suunniteltuja tuotesuuntia, eivät tällä hetkellä saatavilla olevia toimintoja tai sitovia toimituslupauksia.",
+      "how": "Näin se toimii",
+      "steps": [
+        [
+          "Luo tapahtumasi",
+          "Määritä päivämäärät, kapasiteetti, aktiviteetit, alueet ja tapahtuma-asetukset."
+        ],
+        [
+          "Laadi suunnitelmasi",
+          "Yhdistä osallistujat, ohjaajat, vapaaehtoiset ja aikataulut yhteen työnkulkuun."
+        ],
+        [
+          "Toteuta tapahtuma",
+          "Pidä kaikki ajan tasalla sisäänkirjautumisen, reaaliaikaisten aikataulujen ja järjestäjän työkalujen avulla."
+        ]
+      ],
+      "nav": "Päänavigointi",
+      "skip": "Siirry pääsisältöön",
+      "privacy": "Tietosuoja",
+      "cookies": "Evästeet",
+      "terms": "Ehdot",
+      "legal": "Oikeudelliset tiedot ja tietosuoja",
+      "data": "Tiedot ja tietosuoja",
+      "consentTitle": "Evästeet ja ulkoinen sisältö",
+      "consent": "Käytämme HubSpot-lomakkeita ja tapaamisten varausta, kun sallit ulkoiset palvelut. Nämä palvelut voivat tallentaa evästeitä ja käsitellä käyttötietoja. Voit jatkaa ilman niitä.",
+      "policy": "Lue evästekäytäntömme",
+      "decline": "Jatka ilman",
+      "allow": "Salli ulkoiset palvelut",
+      "cookieSettings": "Evästeasetukset",
+      "available": "Saatavilla versiossa 1",
+      "workflowIntro": "Luo tapahtumasi, laadi suunnitelma ja toteuta tapahtuma yhdessä työnkulussa."
     }
   },
   "featureStatus": {

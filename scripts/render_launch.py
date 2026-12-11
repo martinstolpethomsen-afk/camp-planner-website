@@ -3,6 +3,8 @@ Run after editing content/launch.json. Generated HTML remains deployable as-is.
 """
 from pathlib import Path
 import json
+import subprocess
+import sys
 import re
 from html import escape
 from bs4 import BeautifulSoup
@@ -41,6 +43,8 @@ def status_badge(soup,key,t):
     return tag(soup,'p',t[CONFIG['featureStatus'][key]['status']],**{'class':'cp-feature-status','data-feature':key})
 
 for path in sorted(ROOT.rglob('*.html')):
+    if path.relative_to(ROOT).parts[0] == 'fi':
+        continue  # Generated from English source and content/fi.json below.
     original = path.read_text()
     soup = BeautifulSoup(original.strip(), 'html5lib')
     header = soup.select_one('header.cp31-header')
@@ -63,7 +67,9 @@ for path in sorted(ROOT.rglob('*.html')):
     switches=[]
     for code in CONFIG['locales']:
         target = ('/about-us.html' if code=='en' else f'/{code}/about-us.html') if path.name=='about-us.html' else ('/index.html' if code=='en' else f'/{code}/')
-        switches.append(link(target,code.upper(),'active' if code==lang else ''))
+        if code == 'fi' and lang == 'en':
+            target = '/fi/' if rel == 'index.html' else '/fi/' + rel
+        switches.append(link(target,'Suomi' if code == 'fi' else code.upper(),'active' if code==lang else ''))
     replace_contents(header, f'<a class="cp31-brand" href="{home}" aria-label="Camp-Planner"><img class="cp31-logo" src="/assets/logos/logo-dark.png" alt="Camp-Planner"></a><nav class="cp31-nav" aria-label="{t["nav"]}">'+ '\n'.join(link(url,t[key],'cp31-link') for url,key in nav_items)+'<span class="cp047-lang-switch">'+' '.join(switches)+'</span>'+link(LINKS['app'],t['login'],'cp31-link cp31-login')+'</nav>')
     for nav in soup.select('footer nav'):
         replace_contents(nav,'\n'.join(link(url,t[key]) for url,key in [('/platform.html','platform'),('/solutions.html','solutions'),(LINKS['pricing'],'pricing'),(about,'about'),(LINKS['demo'],'demo'),(LINKS['pilot'],'program'),('/legal/','legal'),('/data-privacy.html','data'),('/legal/privacy-policy.html','privacy'),('/legal/cookie-policy.html','cookies'),(LINKS['app'],'login')]))
@@ -261,3 +267,6 @@ for path in sorted(ROOT.rglob('*.html')):
     output='\n'.join(line.rstrip() for line in str(soup).splitlines())+'\n'
     if output!=original: path.write_text(output)
 print('Rendered shared launch content into static pages.')
+
+# Finnish covers every substantive English page and is regenerated last.
+subprocess.run([sys.executable, str(ROOT / 'scripts/render_finnish.py')], check=True)
