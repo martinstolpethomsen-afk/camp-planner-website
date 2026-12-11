@@ -37,7 +37,9 @@
   const storageKey = 'cp-external-content-consent';
   const analyticsKey = 'cp-analytics-consent';
   const measurementId = 'G-19CQPS2HDT';
-  const analyticsCopy = ({
+  const policyPath = copy.policyPath || '/legal/cookie-policy.html';
+  const privacyPath = copy.privacyPath || '/legal/privacy-policy.html';
+  const analyticsCopy = copy.analyticsCopy || ({
     da: ['Google Analytics måler besøg, sete sider og aktiv tid, hvis du tillader statistik.', 'Tillad statistik', 'Tillad formularer og booking', 'Gem valg'],
     de: ['Google Analytics misst Besuche, Seitenaufrufe und aktive Zeit, wenn Sie Statistiken erlauben.', 'Statistiken erlauben', 'Formulare und Buchungen erlauben', 'Auswahl speichern'],
     sv: ['Google Analytics mäter besök, sidvisningar och aktiv tid om du tillåter statistik.', 'Tillåt statistik', 'Tillåt formulär och bokning', 'Spara val'],
@@ -126,7 +128,7 @@
         source.dataset.loaded = 'false';
         document.querySelectorAll('[data-consent-placeholder]').forEach((node) => {
           const message = node.querySelector('p');
-          if (message) message.textContent = 'The external service could not be loaded. Please try again or contact hello@camp-planner.online.';
+          if (message) message.textContent = copy.externalLoadError || 'The external service could not be loaded. Please try again or contact hello@camp-planner.online.';
         });
       }, { once: true });
       source.dataset.loaded = 'true';
@@ -162,7 +164,7 @@
           <label><input type="checkbox" data-choice-external ${readPreference() === 'accepted' ? 'checked' : ''}> ${analyticsCopy[2]}</label>
           <label><input type="checkbox" data-choice-analytics ${analyticsPreference === 'accepted' ? 'checked' : ''}> ${analyticsCopy[1]}</label>
         </div>
-        <a href="/legal/cookie-policy.html">${copy.policy || 'Read our cookie policy'}</a>
+        <a href="${policyPath}">${copy.policy || 'Read our cookie policy'}</a>
       </div>
       <div class="cp-consent-actions">
         <button type="button" class="btn btn-dark" data-consent="declined">${copy.decline || 'Continue without'}</button>
@@ -195,12 +197,12 @@
   });
 
   document.querySelectorAll('footer nav').forEach((nav) => {
-    if (!nav.querySelector('a[href="/legal/cookie-policy.html"]')) {
+    if (!nav.querySelector(`a[href="${policyPath}"]`)) {
       const privacy = document.createElement('a');
-      privacy.href = '/legal/privacy-policy.html';
+      privacy.href = privacyPath;
       privacy.textContent = copy.privacy || 'Privacy';
       const cookies = document.createElement('a');
-      cookies.href = '/legal/cookie-policy.html';
+      cookies.href = policyPath;
       cookies.textContent = copy.cookies || 'Cookies';
       nav.append(privacy, cookies);
     }
