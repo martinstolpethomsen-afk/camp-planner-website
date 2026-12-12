@@ -43,8 +43,8 @@ def status_badge(soup,key,t):
     return tag(soup,'p',t[CONFIG['featureStatus'][key]['status']],**{'class':'cp-feature-status','data-feature':key})
 
 for path in sorted(ROOT.rglob('*.html')):
-    if path.relative_to(ROOT).parts[0] == 'fi':
-        continue  # Generated from English source and content/fi.json below.
+    if path.relative_to(ROOT).parts[0] in ('fi', 'sv', 'nb') or any(part.startswith('.') for part in path.relative_to(ROOT).parts):
+        continue  # Generated from English source and complete language catalogues below.
     original = path.read_text()
     soup = BeautifulSoup(original.strip(), 'html5lib')
     header = soup.select_one('header.cp31-header')
@@ -271,3 +271,7 @@ print('Rendered shared launch content into static pages.')
 
 # Finnish covers every substantive English page and is regenerated last.
 subprocess.run([sys.executable, str(ROOT / 'scripts/render_finnish.py')], check=True)
+
+# Swedish and Norwegian Bokmål remain draft catalogues until reviewed/released.
+# Generating static files does not publish them or alter external provider settings.
+subprocess.run([sys.executable, str(ROOT / 'scripts/render_nordic.py')], check=True)
