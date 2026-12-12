@@ -260,7 +260,7 @@
     "Camp-Planner is the all-in-one platform for planning, managing and delivering unforgettable sports events.": "Camp-Planner on kokonaisvaltainen alusta unohtumattomien urheilutapahtumien suunnitteluun, hallintaan ja toteutukseen.",
     "See how it works": "Katso, miten se toimii",
     "Example event data": "Tapahtuman esimerkkitiedot",
-    "Karate Summer Camp 2024": "Karaten kesäleiri 2024",
+    "Example: Karate Summer Camp 2027": "Esimerkki: Karaten kesäleiri 2027",
     "Participants": "Osallistujat",
     "1,248": "1 248",
     "+12%": "+12 %",
@@ -843,7 +843,18 @@
     "Registration addresses": "Ilmoittautumisosoitteet",
     "Edit registration addresses while old registration links and QR codes continue to work.": "Muokkaa ilmoittautumisosoitteita niin, että vanhat ilmoittautumislinkit ja QR-koodit toimivat edelleen.",
     "Our December update adds Finnish, badge design improvements, instructor Showcase and clearer public and registration address editing.": "Joulukuun päivitys tuo suomen kielen, parannuksia nimikylttien suunnitteluun, ohjaajien Showcasen sekä selkeämmän julkisten osoitteiden ja ilmoittautumisosoitteiden muokkauksen.",
-    "Finnish language, badge design and public information address improvements in the 12 December 2026 Camp-Planner update. LAUNCHING 1 NOVEMBER 2026.": "Suomen kieli, nimikylttien suunnittelu ja julkisen tietosivun osoitteen parannukset Camp-Plannerin 12. joulukuuta 2026 julkaistavassa päivityksessä. JULKAISU 1. MARRASKUUTA 2026."
+    "Finnish language, badge design and public information address improvements in the 12 December 2026 Camp-Planner update. LAUNCHING 1 NOVEMBER 2026.": "Suomen kieli, nimikylttien suunnittelu ja julkisen tietosivun osoitteen parannukset Camp-Plannerin 12. joulukuuta 2026 julkaistavassa päivityksessä. JULKAISU 1. MARRASKUUTA 2026.",
+    "Apply to become a Camp-Planner pilot organizer.": "Hae Camp-Plannerin pilottijärjestäjäksi.",
+    "Book a Camp-Planner demo for your sports event.": "Varaa Camp-Planner-esittely urheilutapahtumaasi varten.",
+    "Camp-Planner is the all-in-one platform for planning, managing and delivering professional sports events.": "Camp-Planner on kokonaisvaltainen alusta ammattimaisten urheilutapahtumien suunnitteluun, hallintaan ja toteutukseen.",
+    "Camp-Planner is the operating system for sports events. Plan, manage and deliver camps, seminars and sports events in one connected platform.": "Camp-Planner on urheilutapahtumien toimintajärjestelmä. Suunnittele, hallinnoi ja toteuta leirit, seminaarit ja urheilutapahtumat yhdellä yhtenäisellä alustalla.",
+    "Camp-Planner solutions for martial arts events, football camps, basketball camps, racket sports, team sports and custom event formats.": "Camp-Plannerin ratkaisut kamppailulajitapahtumiin, jalkapalloleireihin, koripalloleireihin, mailapeleihin, joukkuelajeihin ja omiin tapahtumamuotoihin.",
+    "Finnish language, badge design and public information address improvements in the 12 December 2026 Camp-Planner update.": "Suomen kieli, nimikylttien suunnittelu ja julkisen tietosivun osoitteen parannukset Camp-Plannerin 12. joulukuuta 2026 julkaistavassa päivityksessä.",
+    "Meet the people behind Camp-Planner: Trine Kirkeby, CEO, and Martin Stolpe-Thomsen, founder and product vision.": "Tutustu Camp-Plannerin taustalla oleviin ihmisiin: toimitusjohtaja Trine Kirkeby ja perustaja sekä tuotevision kehittäjä Martin Stolpe-Thomsen.",
+    "Plan and run basketball camps, court rotations, coach teams, check-in and schedules with Camp-Planner.": "Suunnittele ja toteuta koripalloleirit, kenttäkierrot, valmentajatiimit, sisäänkirjautuminen ja aikataulut Camp-Plannerilla.",
+    "Plan, manage and deliver professional sports events in one connected platform.": "Suunnittele, hallinnoi ja toteuta ammattimaiset urheilutapahtumat yhdellä yhtenäisellä alustalla.",
+    "Sports-event management platform. Version 1 is ready to use for planning and running your sports events.": "Urheilutapahtumien hallinta-alusta. Versio 1 on valmis urheilutapahtumiesi suunnitteluun ja toteutukseen.",
+    "VERSION 1 IS LIVE": "VERSIO 1 ON KÄYTÖSSÄ"
   },
   "runtimeSource": [
     "Coming soon",

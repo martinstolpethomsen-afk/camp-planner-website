@@ -94,13 +94,14 @@ for path in sorted(ROOT.rglob('*.html')):
     date['content']=CONFIG['launchDate']
     for meta in soup.select('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]'):
         old = meta.get('content','')
-        old = re.sub(r'\s*(LAUNCHING|LANCERES|START AM|LANSERAS|LANSERES).*2026\.?$', '',old)
-        if not is_legal: meta['content']=old.rstrip()+' '+t['label']+'.'
+        # Remove the retired pre-launch suffix; the live status is not appended to descriptions.
+        old = re.sub(r'\s*(LAUNCHING|LANCERES|START AM|LANSERAS|LANSERES|JULKAISU).*2026\.?$', '',old)
+        if not is_legal: meta['content']=old.rstrip()
     for data in soup.select('script[type="application/ld+json"]'):
         obj=json.loads(data.string)
         if obj.get('@type')=='SoftwareApplication':
-            # A planned launch date is not a claim that software was released.
-            obj['description']='Sports-event management platform, version 1 ready to use. '+t['label']+'. '+t['status']
+            # Version 1 is live; no pre-launch date is stated in structured data.
+            obj['description']='Sports-event management platform. '+t['status']
             data.string=json.dumps(obj,ensure_ascii=False,separators=(',',':'))
     # Normalize competing conversion links while retaining informational links.
     for a in soup.select('a[href]'):

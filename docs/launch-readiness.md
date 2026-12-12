@@ -1,7 +1,7 @@
 # Launch content maintenance
 
-The official launch date is **1 November 2026**. This repository is the public
-marketing website only. No application code on camp-planner.dk is changed.
+Camp-Planner launched on **1 November 2026** and version 1 is live. This repository
+is the public marketing website only. No application code on camp-planner.dk is changed.
 
 ## Shared content and build
 
@@ -25,6 +25,15 @@ It preserves page-specific content and image assets. English-only destination pa
 retain localized link text on local pages, with `hreflang="en"` and localized titles.
 Pricing links deliberately point to `/index.html#pricing`; localized homepages also
 contain the translated launch offer.
+
+## Live status (12 December 2026)
+
+The pre-launch label ("LAUNCHING 1 NOVEMBER 2026" and its translations) is retired.
+Each locale's `label` in `content/launch.json` now states that version 1 is live. The
+renderer no longer appends the label to meta descriptions, and the SoftwareApplication
+structured data states no launch date. `meta[name="camp-planner-launch-date"]` keeps
+the historical launch date. `scripts/check_site.py` fails on the retired date text and on
+the old 2024 demo-event name in visible copy, meta tags and structured data.
 
 ## Version 1 readiness (corrected 23 September 2026)
 
