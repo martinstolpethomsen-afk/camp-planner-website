@@ -3622,21 +3622,6 @@ header[data-cp-version="031"]{
 
 
 /* CP051_ABOUT_IMAGES_AND_FRONT_CLEANUP */
-.cp050-about-hero-image{
-  background-image:url('/assets/images/about/about-hero.jpg'),url('/assets/images/about-hero.jpg');
-  background-size:cover;
-  background-position:center;
-}
-.cp050-profile-martin .cp050-profile-image{
-  background-image:url('/assets/images/about/founders-real.jpg'),url('/assets/images/founders-real.jpg');
-  background-size:cover;
-  background-position:center;
-}
-.cp050-profile-trine .cp050-profile-image{
-  background-image:url('/assets/images/about/trine-ceo.jpg'),url('/assets/images/trine-ceo.jpg');
-  background-size:cover;
-  background-position:center;
-}
 .cp050-about-cta{
   background-image:
     radial-gradient(circle at 92% 8%,rgba(255,255,255,.10),transparent 25%),
@@ -3680,11 +3665,6 @@ header[data-cp-version="031"]{
 
 
 /* CP052_COMPLETE_ABOUT_FLIP_CARDS_PACKAGE */
-.cp052-about-hero .cp050-about-hero-image{
-  background-image:url('/assets/images/about/hero-couple.png');
-  background-size:cover;
-  background-position:center;
-}
 .cp052-about-hero .cp050-about-hero-image img{
   height:620px;
   object-position:center top;
@@ -4078,3 +4058,12 @@ main>.cp-cookie-settings{display:block;margin:24px 0}
 /* Shared feature icon family across all homepages. */
 #features .cp-feature-icon { width:64px; height:64px; display:flex; align-items:center; justify-content:center; margin-bottom:18px; border:1px solid #f1dfe2; border-radius:18px; background:#fff7f8; }
 #features .cp-feature-icon img { display:block; width:56px; height:56px; margin:0; object-fit:contain; }
+
+/* About page without portraits: text-only hero, team cards and CTA */
+.cp-about-hero-text{grid-template-columns:1fr;min-height:560px;padding-bottom:110px}
+.cp-about-hero-text .cp050-about-hero-copy{justify-self:center;width:min(1180px,100%)}
+.cp-about-hero-text .cp050-about-hero-copy h1{max-width:960px}
+.cp-about-hero-text .cp050-about-hero-copy p{max-width:760px}
+.cp-about-team{padding-bottom:24px}
+.cp-about-team .section-head p{max-width:760px}
+.cp-about-cta-text{grid-template-columns:1fr}

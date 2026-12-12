@@ -11,7 +11,7 @@ for file,soup in pages.items():
     ids=[n['id'] for n in soup.select('[id]')]
     if len(ids)!=len(set(ids)): errors.append(f'{file}: duplicate IDs')
     text=soup.get_text(' ',strip=True)
-    if re.search(r'October|oktober|preparing for its 2026 launch|getting ready for release|Watch in Action|Build CP058|Free plan|Start for free|Trusted by organizers worldwide|Join organizers around the world|That.s it — no more, no less',text,re.I): errors.append(f'{file}: stale public copy')
+    if re.search(r'October|oktober|preparing for its 2026 launch|getting ready for release|Watch in Action|Build CP058|Free plan|Start for free|Trusted by organizers worldwide|Join organizers around the world|That.s it — no more, no less|1\.? NOVEMBER 2026|1\. MARRASKUUTA 2026|Summer Camp 2024|kesäleiri 2024',text+' '+' '.join(m.get('content','') for m in soup.select('meta[content]'))+' '+' '.join(d.get_text() for d in soup.select('script[type="application/ld+json"]')),re.I): errors.append(f'{file}: stale public copy')
     for a in soup.select('a[href]'):
         links+=1
         href=a['href']

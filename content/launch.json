@@ -8,7 +8,7 @@
   },
   "locales": {
     "en": {
-      "label": "LAUNCHING 1 NOVEMBER 2026",
+      "label": "VERSION 1 IS LIVE",
       "text": "Pilot access is open. Book a demo or apply to become an early Camp-Planner organizer.",
       "demo": "Book a Demo",
       "pilot": "Apply for Pilot Access",
@@ -64,7 +64,7 @@
       "workflowIntro": "Create your event, build the plan and run the event in one workflow."
     },
     "da": {
-      "label": "LANCERES 1. NOVEMBER 2026",
+      "label": "VERSION 1 ER LIVE",
       "text": "Der er åbent for pilotadgang. Book en demo eller ansøg om at blive en af de første Camp-Planner-arrangører.",
       "demo": "Book en demo",
       "pilot": "Ansøg om pilotadgang",
@@ -120,7 +120,7 @@
       "workflowIntro": "Opret dit event, byg planen og afvikl eventet i én samlet arbejdsgang."
     },
     "de": {
-      "label": "START AM 1. NOVEMBER 2026",
+      "label": "VERSION 1 IST VERFÜGBAR",
       "text": "Der Pilotzugang ist geöffnet. Buchen Sie eine Demo oder bewerben Sie sich als einer der ersten Camp-Planner-Veranstalter.",
       "demo": "Demo buchen",
       "pilot": "Pilotzugang beantragen",
@@ -176,7 +176,7 @@
       "workflowIntro": "Erstellen Sie Ihre Veranstaltung, planen Sie den Ablauf und führen Sie das Event durch."
     },
     "sv": {
-      "label": "LANSERAS 1 NOVEMBER 2026",
+      "label": "VERSION 1 ÄR LIVE",
       "text": "Pilotåtkomsten är öppen. Boka en demo eller ansök om att bli en av de första Camp-Planner-arrangörerna.",
       "demo": "Boka en demo",
       "pilot": "Ansök om pilotåtkomst",
@@ -232,7 +232,7 @@
       "workflowIntro": "Skapa ditt evenemang, bygg planen och genomför evenemanget i ett sammanhängande arbetsflöde."
     },
     "no": {
-      "label": "LANSERES 1. NOVEMBER 2026",
+      "label": "VERSJON 1 ER LIVE",
       "text": "Pilottilgangen er åpen. Bestill en demo eller søk om å bli en av de første Camp-Planner-arrangørene.",
       "demo": "Bestill en demo",
       "pilot": "Søk om pilottilgang",
@@ -288,7 +288,7 @@
       "workflowIntro": "Opprett arrangementet, bygg planen og gjennomfør arrangementet i én arbeidsflyt."
     },
     "fi": {
-      "label": "JULKAISU 1. MARRASKUUTA 2026",
+      "label": "VERSIO 1 ON KÄYTÖSSÄ",
       "text": "Pilottikäyttö on avoinna. Varaa esittely tai hae ensimmäisten Camp-Planner-järjestäjien joukkoon.",
       "demo": "Varaa esittely",
       "pilot": "Hae pilottikäyttäjäksi",

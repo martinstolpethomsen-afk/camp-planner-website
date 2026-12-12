@@ -1,5 +1,5 @@
 > Current launch content and maintenance: [Launch readiness](docs/launch-readiness.md).
-> Official launch: 1 November 2026. The notes below are historical.
+> Launched 1 November 2026; version 1 is live. The notes below are historical.
 
 # CP-001 – Camp-Planner Homepage v1
 
