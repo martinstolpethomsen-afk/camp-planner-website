@@ -23,8 +23,7 @@
       <p class="eyebrow">Operativsystemet for idrettsarrangementer</p>
       <h1>Planlegg mindre. Opplev mer.</h1>
       <p>Camp-Planner hjelper arrangører å planlegge og gjennomføre idrettsarrangementer med mindre kaos, bedre flyt og tydeligere oversikt.</p>
-      <div class="hero-ctas"><a class="btn btn-primary" href="/book-demo.html#book-demo-calendar" hreflang="en" title="Siden er på engelsk">Bestill en demo</a>
-<a class="btn btn-dark" href="/pilot-program.html" hreflang="en" title="Siden er på engelsk">Søk om pilottilgang</a><a class="cp-text-link" href="#chaos-to-control">Se hvordan det fungerer</a></div>
+      <div class="hero-ctas"><a class="btn btn-primary" href="#request-demo">Be om demo</a><a class="btn btn-dark" href="/book-demo.html#book-demo-calendar" hreflang="en" title="Siden er på engelsk">Bestill en demo</a><a class="cp-text-link" href="#chaos-to-control">Se hvordan det fungerer</a></div>
     </div>
     <div class="cp048-local-product reveal delay-1"><p class="cp-demo-label">Eksempeldata for et arrangement</p>
       <img alt="Camp-Planner dashboard" src="/assets/images/dashboard-mockup.png"/>
@@ -160,7 +159,20 @@
     <a class="btn btn-dark btn-large" href="/no/about-us.html">Møt menneskene bak <span>→</span></a>
   </section>
 
-<section class="pricing-preview" id="pricing"><div class="pricing-inner"><p class="eyebrow">Launch Plan</p><h2>Intet abonnement. Betal kun for påmeldte deltakere.</h2><div aria-label="€2* per påmeldt deltaker" class="launch-price"><span class="launch-price-currency">€</span><strong>2<sup>*</sup></strong><span class="launch-price-unit">per påmeldt deltaker</span></div><p class="pricing-promise">Lanseringsprisen gjelder arrangementer med opptil 100 påmeldte deltakere. Planlegger du et større arrangement? Kontakt oss for en individuell pris.</p><div class="pricing-actions"><a class="btn btn-primary" href="/book-demo.html#book-demo-calendar" hreflang="en" title="Siden er på engelsk">Bestill en demo</a>
+<section aria-labelledby="demo-heading" id="request-demo">
+<div><p class="eyebrow red">Be om demo</p><h2 id="demo-heading">Prøv Camp-Planner i 14 dager</h2><p>Utforsk et eksempelarrangement i ditt eget tempo. Vi vurderer forespørselen og sender en personlig innloggingslenke på e-post når den er godkjent.</p></div>
+<form class="demo-request" method="post">
+<label>Fullt navn<input autocomplete="name" maxlength="120" name="full_name" required=""/></label>
+<label>E-postadresse<input autocomplete="email" maxlength="254" name="email" required="" type="email"/></label>
+<label>Telefonnummer<input autocomplete="tel" maxlength="32" name="phone" required="" type="tel"/></label>
+<small>Vi bruker opplysningene dine til å behandle forespørselen. <a href="/legal/privacy-policy.html">Personvernerklæring</a></small>
+<button class="btn btn-primary" disabled="" type="submit">Send forespørsel</button>
+<p role="status" tabindex="-1"></p>
+<span class="success" hidden="">Takk. Vi har mottatt forespørselen din.</span><span class="failure" hidden="">Kunne ikke sende. Prøv igjen senere.</span>
+<span class="bad-phone" hidden="">Skriv inn et telefonnummer med 7 til 15 sifre.</span><span class="bad-name" hidden="">Skriv inn navnet ditt.</span>
+</form>
+<script defer="" src="/demo-request.js"></script>
+</section><section class="pricing-preview" id="pricing"><div class="pricing-inner"><p class="eyebrow">Launch Plan</p><h2>Intet abonnement. Betal kun for påmeldte deltakere.</h2><div aria-label="€2* per påmeldt deltaker" class="launch-price"><span class="launch-price-currency">€</span><strong>2<sup>*</sup></strong><span class="launch-price-unit">per påmeldt deltaker</span></div><p class="pricing-promise">Lanseringsprisen gjelder arrangementer med opptil 100 påmeldte deltakere. Planlegger du et større arrangement? Kontakt oss for en individuell pris.</p><div class="pricing-actions"><a class="btn btn-primary" href="/book-demo.html#book-demo-calendar" hreflang="en" title="Siden er på engelsk">Bestill en demo</a>
 <a class="btn btn-dark" href="/pilot-program.html" hreflang="en" title="Siden er på engelsk">Søk om pilottilgang</a></div><small class="pricing-note">* Merverdiavgift legges til der det er aktuelt. Tidsbegrenset lanseringstilbud.</small><p class="matrix-disclaimer">Club, Federation og Enterprise er planlagte produktretninger, ikke tilgjengelige funksjoner eller bindende leveringsløfter.</p></div></section><section class="cp048-local-cta" id="newsletter">
     <div><p class="eyebrow red">VERSJON 1 ER LIVE</p><h2>Søk om pilottilgang</h2><p>Pilottilgangen er åpen. Bestill en demo eller søk om å bli en av de første Camp-Planner-arrangørene.</p><a class="btn btn-dark" href="/pilot-program.html" hreflang="en" title="Siden er på engelsk">Søk om pilottilgang</a></div>
   </section>

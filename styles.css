@@ -4067,3 +4067,18 @@ main>.cp-cookie-settings{display:block;margin:24px 0}
 .cp-about-team{padding-bottom:24px}
 .cp-about-team .section-head p{max-width:760px}
 .cp-about-cta-text{grid-template-columns:1fr}
+
+/* Self-guided demo */
+#request-demo{scroll-margin-top:100px;background:var(--navy);color:white;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(28px,6vw,90px);padding:clamp(48px,7vw,100px) max(6%,(100vw - 1120px)/2)}
+#request-demo h2{color:white;font-size:clamp(32px,4vw,54px);line-height:1.08;letter-spacing:-.04em;margin:12px 0 20px}
+#request-demo h2+p{color:#d1dce7;font-size:18px;max-width:42ch}
+.demo-request{display:grid;gap:16px;background:white;color:var(--ink);border-radius:var(--radius);padding:clamp(20px,3vw,40px);min-width:0}
+.demo-request label{font-size:15px;font-weight:650;min-width:0}
+.demo-request input{display:block;width:100%;margin-top:5px;border:1px solid #8794a2;border-radius:9px;padding:12px;font-weight:400;font-family:inherit;font-size:16px}
+.demo-request small{color:#445264}
+.demo-request a{text-decoration:underline}
+.demo-request .btn{cursor:pointer;background:#c42024;color:white}
+.demo-request .btn:disabled{opacity:.65;cursor:wait}
+.demo-request [hidden],.demo-request [role=status]:empty{display:none}
+.demo-request [role=status]{font-weight:650;margin:0}
+@media(max-width:760px){#request-demo{grid-template-columns:minmax(0,1fr)}}

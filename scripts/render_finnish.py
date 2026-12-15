@@ -18,7 +18,9 @@ ORIGIN = "https://camp-planner.online"
 CATALOGUE = json.loads((ROOT / "content/fi.json").read_text())
 CONFIG = json.loads((ROOT / "content/launch.json").read_text())
 PAGES = CATALOGUE["sourcePages"]
-TRANSLATIONS = CATALOGUE["translations"]
+import demo_request
+TRANSLATIONS = dict(zip(demo_request.COPY["en"], demo_request.COPY["fi"]))
+TRANSLATIONS.update(CATALOGUE["translations"])
 COPY_KEYS = ["skip", "privacy", "cookies", "cookieSettings", "consentTitle",
              "consent", "policy", "decline", "allow"]
 TEXT_ATTRIBUTES = ["alt", "title", "aria-label", "placeholder"]
