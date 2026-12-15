@@ -68,6 +68,39 @@ const root = path.resolve(__dirname, '..');
     await accepted.page.waitForFunction(() => !window.dataLayer && window['ga-disable-G-19CQPS2HDT']);
     await accepted.context.close();
 
+    const demo = await scenario({ saved: { 'cp-external-content-consent': 'accepted', 'cp-analytics-consent': 'accepted' } });
+    const page = demo.page;
+    const events = () => page.evaluate(() => window.dataLayer.filter(x => x[0] === 'event').map(x => x[1]));
+    await page.evaluate(() => {
+      document.addEventListener('click', e => e.preventDefault(), { once: true });
+      document.querySelector('a[href*="book-demo.html"]').click();
+      window.scrollTo({top: document.body.scrollHeight, behavior:'instant'});
+    });
+    await page.waitForFunction(() => window.dataLayer.some(x => x[1] === 'cp_scroll_90'), null, {timeout:5000});
+    await page.evaluate(() => window.dispatchEvent(new Event('scroll')));
+    assert.deepEqual(await events(), ['cp_demo_click','cp_scroll_25','cp_scroll_50','cp_scroll_75','cp_scroll_90']);
+    await page.goto('https://camp-planner.online/book-demo.html');
+    await page.route('https://meetings-eu1.hubspot.com/**', route => route.fulfill({ contentType:'text/html', body:'Calendar' }));
+    await page.evaluate(() => {
+      const box = document.querySelector('.meetings-iframe-container');
+      const frame = document.createElement('iframe');
+      frame.src = box.dataset.src;
+      box.append(frame);
+      frame.scrollIntoView({behavior:'instant', block:'center'});
+    });
+    await page.waitForFunction(() => window.dataLayer.some(x => x[1] === 'cp_calendar_view'), null, {timeout:5000});
+    await page.evaluate(() => window.dispatchEvent(new MessageEvent('message', {
+      origin:'https://meetings-eu1.hubspot.com', source:window, data:{meetingBookSucceeded:true}
+    })));
+    assert.ok(!(await events()).includes('cp_demo_booked'));
+    await page.frame({url:/meetings-eu1/}).evaluate(() => {
+      for (let i=0;i<2;i++) parent.postMessage({meetingBookSucceeded:true, email:'test@example.invalid'}, 'https://camp-planner.online');
+    });
+    await page.waitForFunction(() => window.dataLayer.some(x => x[1] === 'cp_demo_booked'), null, {timeout:5000});
+    assert.deepEqual((await events()).filter(x => !x.startsWith('cp_scroll')), ['cp_calendar_view','cp_demo_booked']);
+    assert.ok(!await page.evaluate(() => JSON.stringify(window.dataLayer).includes('test@example.invalid')));
+    await demo.context.close();
+
     const preview = await scenario({ host: 'preview.vercel.app', saved: { 'cp-analytics-consent': 'accepted' } });
     assert.equal(preview.google.filter(x => x.includes('gtag')).length, 0, 'Previews do not pollute analytics');
     await preview.context.close();

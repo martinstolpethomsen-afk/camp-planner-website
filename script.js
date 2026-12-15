@@ -45,6 +45,13 @@
     sv: ['Google Analytics mäter besök, sidvisningar och aktiv tid om du tillåter statistik.', 'Tillåt statistik', 'Tillåt formulär och bokning', 'Spara val'],
     nb: ['Google Analytics måler besøk, sidevisninger og aktiv tid hvis du tillater statistikk.', 'Tillat statistikk', 'Tillat skjemaer og bestilling', 'Lagre valg']
   })[document.documentElement.lang] || ['Google Analytics measures visits, page views and active time if you allow statistics.', 'Allow statistics', 'Allow forms and booking', 'Save choices'];
+  const measurementNotice = ({
+    da: 'Statistik omfatter også rulledybde, demoklik, kalendervisninger og bekræftede bookinger.',
+    sv: 'Statistik omfattar även skrolldjup, demoklick, kalendervisningar och bekräftade bokningar.',
+    nb: 'Statistikk omfatter også rulledybde, demoklikk, kalendervisninger og bekreftede bestillinger.',
+    de: 'Statistiken umfassen auch Scrolltiefe, Demo-Klicks, Kalenderansichten und bestätigte Buchungen.',
+    fi: 'Tilastot sisältävät myös vierityssyvyyden, demoklikkaukset, kalenterin näyttökerrat ja vahvistetut varaukset.'
+  })[document.documentElement.lang] || 'Statistics also include scroll depth, demo clicks, calendar views and confirmed bookings.';
   let analyticsPreference = readAnalyticsPreference();
   let analyticsLoaded = false;
   // Basic consent mode: do not contact Google until statistics are accepted.
@@ -55,6 +62,70 @@
       const value = localStorage.getItem(analyticsKey);
       return value === 'accepted' || value === 'declined' ? value : null;
     } catch (_) { return null; }
+  }
+
+  // Keep the frame load signal local, including when external content is enabled first.
+  const calendar = document.querySelector('.meetings-iframe-container');
+  const meetingsOrigin = 'https://meetings-eu1.hubspot.com';
+  let loadedFrame;
+  let observeCalendar;
+  if (calendar) calendar.addEventListener('load', ({ target }) => {
+    if (target.tagName !== 'IFRAME' || !target.src || new URL(target.src).origin !== meetingsOrigin) return;
+    loadedFrame = target;
+    observeCalendar?.();
+  }, true);
+
+  function trackSiteActions() {
+    const send = name => {
+      if (window['ga-disable-' + measurementId]) return;
+      window.gtag('event', name, { send_to: measurementId });
+    };
+    document.addEventListener('click', event => {
+      const link = event.target.closest?.('a[href]');
+      if (!link || link.origin !== location.origin) return;
+      if (/^\/(?:[a-z]{2}\/)?book-demo\.html$/.test(link.pathname)) send('cp_demo_click');
+    }, true);
+
+    // One event per milestone and page view. Require actual scrolling.
+    const remaining = new Set([25, 50, 75, 90]);
+    window.addEventListener('scroll', () => {
+      const page = document.scrollingElement;
+      if (!remaining.size || !page || page.scrollTop <= 0 || page.scrollHeight <= page.clientHeight) return;
+      const depth = 100 * (page.scrollTop + page.clientHeight) / page.scrollHeight;
+      for (const mark of remaining) {
+        if (depth >= mark) {
+          remaining.delete(mark);
+          send('cp_scroll_' + mark);
+        }
+      }
+    }, { passive: true });
+
+    if (!calendar) return;
+    let booked = false;
+    window.addEventListener('message', event => {
+      if (booked || event.origin !== meetingsOrigin || !event.source ||
+          event.source !== calendar.querySelector('iframe')?.contentWindow ||
+          event.data?.meetingBookSucceeded !== true) return;
+      booked = true;
+      // Never forward the HubSpot payload or any booking details.
+      send('cp_demo_booked');
+    });
+    if (!('IntersectionObserver' in window)) return;
+    let viewed = false;
+    const observer = new IntersectionObserver(entries => {
+      if (viewed || document.hidden || !entries.some(entry =>
+        entry.target === loadedFrame && calendar.contains(entry.target) &&
+        entry.isIntersecting && entry.intersectionRatio >= 0.25)) return;
+      viewed = true;
+      observer.disconnect();
+      send('cp_calendar_view');
+    }, { threshold: 0.25 });
+    observeCalendar = () => {
+      observer.disconnect();
+      if (!viewed && loadedFrame && !document.hidden) observer.observe(loadedFrame);
+    };
+    document.addEventListener('visibilitychange', observeCalendar);
+    observeCalendar();
   }
 
   function enableAnalytics() {
@@ -81,6 +152,7 @@
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
     document.head.appendChild(script);
+    trackSiteActions();
   }
 
   function setAnalyticsConsent(value) {
@@ -159,7 +231,7 @@
       <div>
         <strong>${copy.consentTitle || 'Cookies and external content'}</strong>
         <p>${copy.consent || 'We use HubSpot forms and meeting booking when you allow external services. These services may store cookies and process usage data. You can continue without them.'}</p>
-        <p>${analyticsCopy[0]}</p>
+        <p>${analyticsCopy[0]} ${measurementNotice}</p>
         <div class="cp-consent-options">
           <label><input type="checkbox" data-choice-external ${readPreference() === 'accepted' ? 'checked' : ''}> ${analyticsCopy[2]}</label>
           <label><input type="checkbox" data-choice-analytics ${analyticsPreference === 'accepted' ? 'checked' : ''}> ${analyticsCopy[1]}</label>
