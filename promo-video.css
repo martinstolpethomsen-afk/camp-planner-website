@@ -1,0 +1,6 @@
+/* Responsive first-party promotional video. */
+.cp-promo-section { padding: clamp(36px, 5vw, 72px) 0; scroll-margin-top: 110px; }
+.cp-promo-section .section-head { margin-bottom: 24px; }
+.cp-promo-frame { width: min(940px, calc(100% - 32px)); margin: 0 auto; border-radius: 16px; overflow: hidden; background: #101827; box-shadow: 0 16px 42px rgba(15, 23, 42, .16); }
+.cp-promo-frame video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #101827; }
+@media (max-width: 600px) { .cp-promo-frame { border-radius: 10px; } .cp-promo-section { scroll-margin-top: 90px; } }
