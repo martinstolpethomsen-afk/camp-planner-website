@@ -198,7 +198,8 @@ for path in sorted(ROOT.rglob('*.html')):
         if trust: trust.string=t['trust']
         hero=soup.select_one('.hero-ctas')
         if hero:
-            replace_contents(hero,ctas(t)+link('#chaos-to-control',t['see'],'cp-text-link'))
+            video_link = hero.select_one('a[href="#promo-video"]')
+            replace_contents(hero,ctas(t)+(str(video_link) if video_link else link('#chaos-to-control',t['see'],'cp-text-link')))
         # Preserve newsletter form ID/consent, but present it as the same pilot
         # application already used by the pilot page (verified matching form ID).
         for p in soup.select('#newsletter .cp046-launch-copy, #newsletter.cp048-local-cta > div'):
