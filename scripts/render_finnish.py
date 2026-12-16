@@ -118,14 +118,14 @@ def render(review_output: Path | None = None):
             for attribute in ("src", "poster", "href"):
                 if node.get(attribute):
                     node[attribute] = equivalent(node[attribute], source)
-        # Preserve language choices; EN and Suomi stay on the corresponding page.
+        # Preserve language choices; EN and FI stay on the corresponding page.
         for switch in soup.select('.cp047-lang-switch'):
             for link in switch.select('a[href]'):
                 label = link.get_text(strip=True)
                 link["class"] = ["active"] if label in ("FI", "Suomi") else []
                 link.attrs.pop("aria-current", None)
                 if label in ("FI", "Suomi"):
-                    link.string = "Suomi"
+                    link.string = "FI"
                     link["href"] = page_url(source, True)
                     link["hreflang"] = "fi"
                     link["aria-current"] = "page"
@@ -134,7 +134,7 @@ def render(review_output: Path | None = None):
                     link["hreflang"] = "en"
         if not soup.select_one('.cp047-lang-switch'):
             nav = soup.new_tag("nav", attrs={"class": "cp047-lang-switch", "aria-label": "Kieli"})
-            for code, label, url in [("en", "EN", page_url(source)), ("fi", "Suomi", page_url(source, True))]:
+            for code, label, url in [("en", "EN", page_url(source)), ("fi", "FI", page_url(source, True))]:
                 link = soup.new_tag("a", href=url, hreflang=code)
                 link.string = label
                 if code == "fi":
