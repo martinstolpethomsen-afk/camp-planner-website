@@ -45,8 +45,7 @@
           <p class="eyebrow">The operating system for sports events</p>
           <h1>Plan less.<br/><span>Experience more.</span></h1>
           <p class="hero-lead">Camp-Planner is the all-in-one platform for planning, managing and delivering unforgettable sports events.</p>
-          <div class="hero-ctas"><a class="btn btn-primary" href="/book-demo.html#book-demo-calendar">Book a Demo</a>
-<a class="btn btn-dark" href="/pilot-program.html">Apply for Pilot Access</a><a class="cp-text-link" href="#promo-video">Watch the video (30 sec)</a></div>
+      <div class="hero-ctas"><a class="btn btn-primary" href="#request-demo">Request a demo</a><a class="btn btn-dark" href="/book-demo.html#book-demo-calendar">Book a Demo</a><a class="cp-text-link" href="#promo-video">Watch the video (30 sec)</a></div>
         </div>
 
         <div aria-label="Camp-Planner dashboard preview" class="hero-product reveal delay-1 cp-real-shot"><p class="cp-demo-label">Actual interface · demo event data</p><a class="cp-shot-link" href="/assets/images/screenshots/dashboard.webp" target="_blank" rel="noopener"><img src="/assets/images/screenshots/dashboard.webp" alt="Camp-Planner event dashboard" width="885" height="575" fetchpriority="high" /></a></div>
@@ -193,7 +192,21 @@
       </div>
     </section>
 
-    <section class="pricing-preview" id="pricing">
+    <section aria-labelledby="demo-heading" id="request-demo">
+<div><p class="eyebrow red">Request a demo</p><h2 id="demo-heading">Try Camp-Planner for 14 days</h2><p>Explore a sample event at your own pace. We’ll review your request and email you a personal sign-in link if approved.</p></div>
+<form class="demo-request" method="post">
+<label>Full name<input autocomplete="name" maxlength="120" name="full_name" required=""/></label>
+<label>Email address<input autocomplete="email" maxlength="254" name="email" required="" type="email"/></label>
+<label>Phone number<input autocomplete="tel" maxlength="32" name="phone" required="" type="tel"/></label>
+<label class="demo-contact"><input type="checkbox" name="contact_confirmed" required=""/> <span>I agree that Camp-Planner may contact me by email and phone about my demo request and follow-up.</span></label>
+<small>We use your details to handle your demo request. <a href="/legal/privacy-policy.html">Privacy policy</a></small>
+<button class="btn btn-primary" disabled="" type="submit">Send request</button>
+<p role="status" tabindex="-1"></p>
+<span class="success" hidden="">Thank you. We’ve received your request.</span><span class="failure" hidden="">We couldn’t send your request. Please try again later.</span>
+<span class="bad-phone" hidden="">Enter a phone number with 7 to 15 digits.</span><span class="bad-name" hidden="">Enter your name.</span>
+</form>
+<script defer="" src="/demo-request.js"></script>
+</section><section class="pricing-preview" id="pricing">
       <div class="pricing-inner reveal"><p class="eyebrow">Launch Plan</p><h2>No subscription. Pay only for registered participants.</h2><div aria-label="€2* per registered participant" class="launch-price"><span class="launch-price-currency">€</span><strong>2<sup>*</sup></strong><span class="launch-price-unit">per registered participant</span></div><p class="pricing-promise">The launch price applies to events with up to 100 registered participants. Planning a larger event? Contact us for individual pricing.</p><div class="pricing-actions"><a class="btn btn-primary" href="/book-demo.html#book-demo-calendar">Book a Demo</a>
 <a class="btn btn-dark" href="/pilot-program.html">Apply for Pilot Access</a></div><small class="pricing-note">* VAT is added where applicable. Limited-time launch offer.</small><p class="matrix-disclaimer">Club, Federation and Enterprise describe planned product directions, not currently available features or binding delivery commitments.</p></div>
 

@@ -1,0 +1,30 @@
+name: Demo request browser smoke
+
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - '*/index.html'
+      - 'demo-request.js'
+      - 'styles.css'
+      - 'scripts/check_demo.cjs'
+      - '.github/workflows/demo-request-browser.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  demo-request-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install pinned browser test runtime
+        run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.62.1
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Test all localized forms with isolated network mocks
+        run: node scripts/check_demo.cjs

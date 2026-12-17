@@ -45,8 +45,7 @@
           <p class="eyebrow">Urheilutapahtumien toimintajärjestelmä</p>
           <h1>Vähemmän suunnittelua.<br/><span>Enemmän elämyksiä.</span></h1>
           <p class="hero-lead">Camp-Planner on kokonaisvaltainen alusta unohtumattomien urheilutapahtumien suunnitteluun, hallintaan ja toteutukseen.</p>
-          <div class="hero-ctas"><a class="btn btn-primary" href="/fi/book-demo.html#book-demo-calendar">Varaa esittely</a>
-<a class="btn btn-dark" href="/fi/pilot-program.html">Hae pilottikäyttäjäksi</a><a class="cp-text-link" href="#promo-video">Katso video (30 s)</a></div>
+          <div class="hero-ctas"><a class="btn btn-primary" href="/fi/#request-demo">Pyydä esittely</a><a class="btn btn-dark" href="/fi/book-demo.html#book-demo-calendar">Varaa esittely</a><a class="cp-text-link" href="#promo-video">Katso video (30 s)</a></div>
         </div>
 
         <div aria-label="Camp-Plannerin koontinäytön esikatselu" class="hero-product reveal delay-1 cp-real-shot"><p class="cp-demo-label">Todellinen käyttöliittymä · demotiedot</p><a class="cp-shot-link" href="/assets/images/screenshots/dashboard.webp" target="_blank" rel="noopener"><img src="/assets/images/screenshots/dashboard.webp" alt="Camp-Plannerin tapahtuman koontinäyttö" width="885" height="575" fetchpriority="high" /></a></div>
@@ -193,7 +192,21 @@
       </div>
     </section>
 
-    <section class="pricing-preview" id="pricing">
+    <section aria-labelledby="demo-heading" id="request-demo">
+<div><p class="eyebrow red">Pyydä esittely</p><h2 id="demo-heading">Kokeile Camp-Planneria 14 päivää</h2><p>Tutustu esimerkkitapahtumaan omaan tahtiisi. Tarkistamme pyyntösi ja lähetämme hyväksynnän jälkeen henkilökohtaisen kirjautumislinkin sähköpostitse.</p></div>
+<form class="demo-request" method="post">
+<label>Koko nimi<input autocomplete="name" maxlength="120" name="full_name" required=""/></label>
+<label>Sähköpostiosoite<input autocomplete="email" maxlength="254" name="email" required="" type="email"/></label>
+<label>Puhelinnumero<input autocomplete="tel" maxlength="32" name="phone" required="" type="tel"/></label>
+<label class="demo-contact"><input type="checkbox" name="contact_confirmed" required=""/> <span>Hyväksyn, että Camp-Planner voi ottaa minuun yhteyttä sähköpostitse ja puhelimitse demopyyntöni ja sen seurannan osalta.</span></label>
+<small>Käytämme tietojasi demopyyntösi käsittelyyn. <a href="/fi/legal/privacy-policy.html">Tietosuojakäytäntö</a></small>
+<button class="btn btn-primary" disabled="" type="submit">Lähetä pyyntö</button>
+<p role="status" tabindex="-1"></p>
+<span class="success" hidden="">Kiitos. Olemme vastaanottaneet pyyntösi.</span><span class="failure" hidden="">Lähetys epäonnistui. Yritä myöhemmin uudelleen.</span>
+<span class="bad-phone" hidden="">Anna puhelinnumero, jossa on 7–15 numeroa.</span><span class="bad-name" hidden="">Anna nimesi.</span>
+</form>
+<script defer="" src="/demo-request.js"></script>
+</section><section class="pricing-preview" id="pricing">
       <div class="pricing-inner reveal"><p class="eyebrow">Launch Plan</p><h2>Ei tilausmaksua. Maksa vain ilmoittautuneista osallistujista.</h2><div aria-label="2 €* ilmoittautunutta osallistujaa kohden" class="launch-price"><span class="launch-price-currency">€</span><strong>2<sup>*</sup></strong><span class="launch-price-unit">ilmoittautunutta osallistujaa kohden</span></div><p class="pricing-promise">Julkaisuhinta koskee tapahtumia, joissa on enintään 100 ilmoittautunutta osallistujaa. Suunnitteletko suurempaa tapahtumaa? Ota yhteyttä yksilöllistä hinnoittelua varten.</p><div class="pricing-actions"><a class="btn btn-primary" href="/fi/book-demo.html#book-demo-calendar">Varaa esittely</a>
 <a class="btn btn-dark" href="/fi/pilot-program.html">Hae pilottikäyttäjäksi</a></div><small class="pricing-note">* Arvonlisävero lisätään tarvittaessa. Määräaikainen julkaisutarjous.</small><p class="matrix-disclaimer">Club, Federation ja Enterprise kuvaavat suunniteltuja tuotesuuntia, eivät tällä hetkellä saatavilla olevia toimintoja tai sitovia toimituslupauksia.</p></div>
 

@@ -4,6 +4,7 @@ Run after editing content/launch.json. Generated HTML remains deployable as-is.
 from pathlib import Path
 import json
 import subprocess
+import demo_request
 import sys
 import re
 from html import escape
@@ -199,7 +200,12 @@ for path in sorted(ROOT.rglob('*.html')):
         hero=soup.select_one('.hero-ctas')
         if hero:
             video_link = hero.select_one('a[href="#promo-video"]')
-            replace_contents(hero,ctas(t)+(str(video_link) if video_link else link('#chaos-to-control',t['see'],'cp-text-link')))
+            replace_contents(hero,link('#request-demo',demo_request.COPY[lang][0],'btn btn-primary')+
+                             link(LINKS['demo'],t['demo'],'btn btn-dark')+(str(video_link) if video_link else link('#chaos-to-control',t['see'],'cp-text-link')))
+        request_section=fragment(demo_request.section(lang)).section
+        existing=soup.select_one('#request-demo')
+        if existing: existing.replace_with(request_section)
+        else: soup.select_one('#pricing').insert_before(request_section)
         # Preserve newsletter form ID/consent, but present it as the same pilot
         # application already used by the pilot page (verified matching form ID).
         for p in soup.select('#newsletter .cp046-launch-copy, #newsletter.cp048-local-cta > div'):
