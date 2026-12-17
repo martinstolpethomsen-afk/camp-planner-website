@@ -1,0 +1,13 @@
+/* Authentic demo screenshots: preserve image proportions; no fake interface. */
+.cp-real-shot { min-width: 0; overflow: hidden; }
+.cp-real-shot .cp-shot-link { display:block; line-height:0; overflow:hidden; border-radius:12px; background:#f1f0eb; }
+.cp-real-shot .cp-shot-link img { display:block; width:100%; height:auto; max-width:100%; border:0; border-radius:0; box-shadow:none; object-fit:contain; }
+.cp-real-shot .cp-demo-label { border-radius:12px 12px 0 0; }
+.cp-real-shot .cp-demo-label + .cp-shot-link { border-radius:0 0 12px 12px; }
+.cp-real-shot .cp-shot-link:focus-visible, .cp-shot-grid a:focus-visible { outline:3px solid #f3272b; outline-offset:3px; }
+.cp-shot-grid { width:min(1180px,calc(100% - 44px)); margin:0 auto; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.cp-shot-grid figure { margin:0; border:1px solid #e3e7ed; border-radius:16px; overflow:hidden; background:#fff; box-shadow:0 8px 24px rgba(15,23,42,.08); }
+.cp-shot-grid a { display:block; background:#f1f0eb; line-height:0; }
+.cp-shot-grid img { display:block; width:100%; aspect-ratio:16/10; height:auto; object-fit:contain; }
+.cp-shot-grid figcaption { padding:16px 20px; font-size:17px; font-weight:750; color:#152238; }
+@media(max-width:680px) { .cp-shot-grid { grid-template-columns:1fr; gap:16px; width:calc(100% - 32px); } }

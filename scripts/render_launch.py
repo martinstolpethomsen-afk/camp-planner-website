@@ -70,7 +70,7 @@ for path in sorted(ROOT.rglob('*.html')):
         target = ('/about-us.html' if code=='en' else f'/{code}/about-us.html') if path.name=='about-us.html' else ('/index.html' if code=='en' else f'/{code}/')
         if code == 'fi' and lang == 'en':
             target = '/fi/' if rel == 'index.html' else '/fi/' + rel
-        switches.append(link(target,'Suomi' if code == 'fi' else code.upper(),'active' if code==lang else ''))
+        switches.append(link(target,code.upper(),'active' if code==lang else ''))
     replace_contents(header, f'<a class="cp31-brand" href="{home}" aria-label="Camp-Planner"><img class="cp31-logo" src="/assets/logos/logo-dark.png" alt="Camp-Planner"></a><nav class="cp31-nav" aria-label="{t["nav"]}">'+ '\n'.join(link(url,t[key],'cp31-link') for url,key in nav_items)+'<span class="cp047-lang-switch">'+' '.join(switches)+'</span>'+link(LINKS['app'],t['login'],'cp31-link cp31-login')+'</nav>')
     for nav in soup.select('footer nav'):
         replace_contents(nav,'\n'.join(link(url,t[key]) for url,key in [('/platform.html','platform'),('/solutions.html','solutions'),(LINKS['pricing'],'pricing'),(about,'about'),(LINKS['demo'],'demo'),(LINKS['pilot'],'program'),('/legal/','legal'),('/data-privacy.html','data'),('/legal/privacy-policy.html','privacy'),('/legal/cookie-policy.html','cookies'),(LINKS['app'],'login')]))
@@ -106,6 +106,8 @@ for path in sorted(ROOT.rglob('*.html')):
             data.string=json.dumps(obj,ensure_ascii=False,separators=(',',':'))
     # Normalize competing conversion links while retaining informational links.
     for a in soup.select('a[href]'):
+        if a.find_parent(class_='cp047-lang-switch'):
+            continue
         href=a['href']; text=a.get_text(' ',strip=True)
         if re.search(r'Explore the Platform',text,re.I):
             a['href']='/platform.html'; a.string='Explore the Platform →'; continue
@@ -197,8 +199,9 @@ for path in sorted(ROOT.rglob('*.html')):
         if trust: trust.string=t['trust']
         hero=soup.select_one('.hero-ctas')
         if hero:
+            video_link = hero.select_one('a[href="#promo-video"]')
             replace_contents(hero,link('#request-demo',demo_request.COPY[lang][0],'btn btn-primary')+
-                             link(LINKS['demo'],t['demo'],'btn btn-dark')+link('#chaos-to-control',t['see'],'cp-text-link'))
+                             link(LINKS['demo'],t['demo'],'btn btn-dark')+(str(video_link) if video_link else link('#chaos-to-control',t['see'],'cp-text-link')))
         request_section=fragment(demo_request.section(lang)).section
         existing=soup.select_one('#request-demo')
         if existing: existing.replace_with(request_section)

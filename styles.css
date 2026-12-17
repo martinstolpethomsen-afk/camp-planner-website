@@ -4082,3 +4082,6 @@ main>.cp-cookie-settings{display:block;margin:24px 0}
 .demo-request [hidden],.demo-request [role=status]:empty{display:none}
 .demo-request [role=status]{font-weight:650;margin:0}
 @media(max-width:760px){#request-demo{grid-template-columns:minmax(0,1fr)}}
+
+.demo-request .demo-contact{display:flex;align-items:flex-start;gap:10px;font-weight:400;line-height:1.5}
+.demo-request .demo-contact input{width:18px;height:18px;flex:0 0 18px;margin:3px 0 0;padding:0;accent-color:#c42024}

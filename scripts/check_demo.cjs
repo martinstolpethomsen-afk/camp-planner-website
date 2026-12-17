@@ -30,12 +30,15 @@ const root = path.resolve(__dirname, '..');
       assert.equal(calls.length,0);
       await form.locator('[name=phone]').fill('+45 12345678');
       await form.locator('button').click();
+      assert.equal(calls.length,0);
+      await form.locator('[name=contact_confirmed]').check();
+      await form.locator('button').click();
       await form.locator('[role=status]').waitFor();
       assert.equal(await form.locator('[role=status]').textContent(),await form.locator('.failure').textContent());
       await form.locator('button').click();
       await form.locator('button').waitFor({state:'hidden'});
       assert.equal(await form.locator('[role=status]').textContent(),await form.locator('.success').textContent());
-      assert.deepEqual(calls[1],{p_name:'Test Person',p_email:'test@example.invalid',p_phone:'+45 12345678'});
+      assert.deepEqual(calls[1],{p_name:'Test Person',p_email:'test@example.invalid',p_phone:'+45 12345678',p_contact_confirmed:true});
       await page.close();
       console.log(lang,'passed');
     }
