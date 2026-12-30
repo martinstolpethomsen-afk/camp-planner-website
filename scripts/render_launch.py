@@ -165,7 +165,7 @@ for path in sorted(ROOT.rglob('*.html')):
     if is_home:
         for stylesheet in soup.select('link[rel="stylesheet"]'):
             if stylesheet.get('href', '').split('?')[0].endswith('styles.css'):
-                stylesheet['href'] = '/styles.css?v=features-20260923'
+                stylesheet['href'] = '/styles.css?v=brand-black-20261230'
         section = soup.select_one('#features')
         section['class'] = ['section', 'white', 'cp049-local-features']
         section.select_one('.feature-grid')['class'] = ['feature-grid', 'cp049-feature-grid']
