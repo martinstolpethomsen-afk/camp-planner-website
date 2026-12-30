@@ -2372,7 +2372,7 @@ header[data-cp-version="030"]{
 }
 
 .cp31-brand{
-  height:58px!important;
+  height:72px!important;
   width:245px!important;
   min-width:245px!important;
   max-width:245px!important;
@@ -2389,9 +2389,9 @@ header[data-cp-version="030"]{
 
 .cp31-logo{
   display:block!important;
-  height:58px!important;
+  height:72px!important;
   width:245px!important;
-  max-height:58px!important;
+  max-height:72px!important;
   max-width:245px!important;
   object-fit:contain!important;
   object-position:left center!important;
@@ -2459,14 +2459,14 @@ header[data-cp-version="031"]{
     width:218px!important;
     min-width:218px!important;
     max-width:218px!important;
-    height:54px!important;
+    height:66px!important;
   }
 
   .cp31-logo{
     width:218px!important;
     max-width:218px!important;
-    height:54px!important;
-    max-height:54px!important;
+    height:66px!important;
+    max-height:66px!important;
   }
 
   .cp31-nav{
