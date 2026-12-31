@@ -1,0 +1,16 @@
+/* Course-day pricing: identical prominence for net and conditional gross rates. */
+#pricing .pricing-inner{opacity:1;transform:none}
+#pricing .pricing-rate{font-size:clamp(20px,3vw,26px);line-height:1.4;margin:16px 0;color:#fff}
+#pricing .pricing-vat{margin-bottom:28px}
+#pricing .customer-agreements,#pricing .agreement-example,#pricing .pricing-addons,#pricing .pricing-pending{line-height:1.65}
+#pricing .pricing-examples{max-width:100%;margin:32px 0}
+#pricing .pricing-examples table{width:100%;table-layout:fixed;border-collapse:collapse;border:1px solid #536174}
+#pricing .pricing-examples caption{font-size:20px;font-weight:800;margin-bottom:16px;color:#fff}
+#pricing .pricing-examples th,#pricing .pricing-examples td{padding:12px;border-bottom:1px solid #536174;overflow-wrap:anywhere;text-align:right;vertical-align:top}
+#pricing .pricing-examples th:first-child{width:50%;text-align:left}
+#pricing .pricing-examples thead{background:#172536;color:#fff}
+#pricing .pricing-examples tbody{color:#e5eaf2}
+#pricing .pricing-examples tbody th{font-weight:500}
+#pricing .pricing-examples>p{font-size:14px;line-height:1.6}
+#pricing .pricing-actions{margin-top:28px}
+@media(max-width:480px){#pricing .pricing-examples th,#pricing .pricing-examples td{padding:8px;font-size:14px}#pricing .pricing-examples th:first-child{width:44%}}

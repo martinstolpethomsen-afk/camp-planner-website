@@ -194,6 +194,10 @@ for path in sorted(ROOT.rglob('*.html')):
     for story in soup.select('.platform-copy, .platform-modules .section-head, .platform-hero-copy, .cp26-workflow-copy, .cp037-flow-copy, .platform-hero ~ section .story'):
         if not story.select_one('.cp-feature-status'): story.append(status_badge(soup,'instantUpdates',t))
     if is_home:
+        pricing_style=soup.select_one('link[href^="/pricing.css"]')
+        if pricing_style is None:
+            pricing_style=soup.new_tag('link',attrs={'rel':'stylesheet','href':'/pricing.css?v=20261231'})
+            soup.head.append(pricing_style)
         trust=soup.select_one('.trusted > p')
         if trust: trust.string=t['trust']
         hero=soup.select_one('.hero-ctas')
@@ -220,25 +224,24 @@ for path in sorted(ROOT.rglob('*.html')):
         if not inner:
             inner=soup.new_tag('div',attrs={'class':'pricing-inner'})
             pricing.insert(0,inner)
-        replace_contents(inner,f'<p class="eyebrow">Launch Plan</p><h2>{t["priceHeadline"]}</h2><div class="launch-price" aria-label="{t["price"]}"><span class="launch-price-currency">€</span><strong>2<sup>*</sup></strong><span class="launch-price-unit">{escape(t["price"].replace("€2* ","").replace("2 €* ",""))}</span></div><p class="pricing-promise">{t["support"]}</p><div class="pricing-actions">{ctas(t)}</div><small class="pricing-note">{t["footnote"]}</small><p class="matrix-disclaimer">{t["planNote"]}</p>')
-        for matrix in soup.select('.feature-matrix'):
-            for row in matrix.select('tbody tr:not(.matrix-group)'):
-                for i,cell in enumerate(row.select('td')):
-                    known_key={'Multiple active events':'multipleEvents','Team roles and permissions':'roles'}.get(row.th.get_text(strip=True))
-                    if i==0 and known_key:
-                        cell.string=t[CONFIG['featureStatus'][known_key]['status']]
-                        cell['data-feature']=known_key
-                        continue
-                    if cell.get_text(strip=True)=='—': continue
-                    if row.th.get_text(strip=True)=='Dedicated onboarding and support':
-                        cell.string='Contact us' if i==0 else t['planned']
-                        cell.attrs.pop('data-feature',None)
-                        continue
-                    key=feature_key(row.th.get_text())
-                    cell.string=t[CONFIG['featureStatus'][key]['status']] if i==0 else t['planned']
-                    if i==0: cell['data-feature']=key
-            for h in soup.select('.feature-matrix-heading h2'): h.string='Version 1 features and planned upgrades'
-            for p in soup.select('.feature-matrix-heading > p:not(.eyebrow)'): p.string=t['planNote']+' '+t['status']
+        # Keep the tax-inclusive illustration as prominent as the net rate.
+        rows=''.join('<tr><th scope="row">'+escape(label)+'</th><td>'+str(example['participantDays'])+'</td><td>€'+str(example['netMinor']//100)+'</td></tr>' for label,example in zip(t['exampleLabels'],CONFIG['pricingExamples']))
+        headings=''.join('<th scope="col">'+escape(value)+'</th>' for value in t['exampleHeaders'])
+        replace_contents(inner,
+            '<h2>'+escape(t['priceHeadline'])+'</h2>'
+            '<p class="pricing-rate" aria-label="'+escape(t['price'],quote=True)+'"><strong>'+escape(t['price'])+'</strong></p>'
+            '<p class="pricing-rate pricing-vat"><strong>'+escape(t['priceVat'])+'</strong></p>'
+            '<p class="pricing-promise">'+escape(t['support'])+'</p>'
+            '<p class="customer-agreements">'+escape(t['customerAgreements'])+'</p>'
+            '<p class="agreement-example">'+escape(t['agreementExample'])+'</p>'
+            '<p class="pricing-note">'+escape(t['footnote'])+'</p>'
+            '<div class="pricing-examples"><table><caption>'+escape(t['examplesTitle'])+'</caption><thead><tr>'+headings+'</tr></thead><tbody>'+rows+'</tbody></table><p>'+escape(t['examplesNote'])+'</p></div>'
+            '<p class="pricing-addons">'+escape(t['planNote'])+'</p>'
+            '<p class="pricing-pending">'+escape(t['pendingTerms'])+'</p>'
+            '<div class="pricing-actions">'+ctas(t)+'</div>')
+        # Retire unpriced future plan comparisons; released feature cards remain.
+        for matrix in soup.select('.feature-matrix-wrap, .feature-matrix-heading, .feature-matrix-scroll, .feature-matrix'):
+            if matrix.parent is not None: matrix.decompose()
         for p in soup.select('.cp051-about-teaser .eyebrow'): p.string=t['about']
         for a in soup.select('.cp051-about-teaser a'): a['href']=about
     if lang!='en':
