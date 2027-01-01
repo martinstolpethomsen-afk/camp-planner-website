@@ -24,4 +24,6 @@
   <url><loc>https://camp-planner.online/sv/</loc><priority>0.7</priority></url>
   <url><loc>https://camp-planner.online/no/</loc><priority>0.7</priority></url>
   <url><loc>https://camp-planner.online/fi/</loc><priority>0.7</priority></url>
+  <url><loc>https://camp-planner.online/da/kampsport.html</loc></url>
+  <url><loc>https://camp-planner.online/da/traeningslejr.html</loc></url>
 </urlset>

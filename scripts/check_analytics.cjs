@@ -54,6 +54,20 @@ const root = path.resolve(__dirname, '..');
     assert.equal((await fresh.context.cookies()).some(x => x.name === '_ga'), false, 'Withdrawal removes GA cookie');
     await fresh.context.close();
 
+    const campaign = await scenario({mobile:true, saved:{'cp-analytics-consent':'accepted','cp-external-content-consent':'declined'}});
+    for (const [file,source,id] of [['da/traeningslejr.html','facebook','01'],['da/kampsport.html','linkedin','02'],['martial-arts-events.html','linkedin','08']]) {
+      const base = 'https://camp-planner.online/' + file;
+      const url = base + '?utm_source=' + source + '&utm_medium=social&utm_campaign=kampsport_jan27&utm_content=' + id;
+      await campaign.page.goto(url + '&email=private@example.com#private');
+      const reported = () => campaign.page.evaluate(() => window.dataLayer.find(x => x[0] === 'config')[2].page_location);
+      assert.equal(await reported(), url);
+      assert.equal(await campaign.page.locator('h1').count(), 1);
+      assert(await campaign.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), file);
+      await campaign.page.goto(url + 'private');
+      assert.equal(await reported(), base);
+    }
+    await campaign.context.close();
+
     const legacy = await scenario({ saved: { 'cp-external-content-consent': 'accepted' } });
     assert.equal(legacy.google.filter(x => x.includes('gtag')).length, 0, 'Legacy HubSpot consent cannot enable GA');
     assert.equal(await legacy.page.locator('[data-choice-analytics]').isChecked(), false);

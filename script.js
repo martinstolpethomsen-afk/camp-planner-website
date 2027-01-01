@@ -128,6 +128,22 @@
     observeCalendar();
   }
 
+  function analyticsLocation() {
+    const clean = new URL(location.pathname, location.origin);
+    const params = new URLSearchParams(location.search);
+    // Reconstruct only known public campaign tags. Never forward arbitrary values.
+    const source = params.get('utm_source');
+    const post = params.get('utm_content');
+    if (params.get('utm_campaign') === 'kampsport_jan27' &&
+        params.get('utm_medium') === 'social' &&
+        ['facebook', 'linkedin'].includes(source) && /^0[1-8]$/.test(post || '')) {
+      clean.search = new URLSearchParams({
+        utm_source: source, utm_medium: 'social', utm_campaign: 'kampsport_jan27', utm_content: post
+      }).toString();
+    }
+    return clean.href;
+  }
+
   function enableAnalytics() {
     if (analyticsLoaded) return;
     // Keep previews and local development out of production statistics.
@@ -144,7 +160,7 @@
     window.gtag('config', measurementId, {
       allow_google_signals: false, allow_ad_personalization_signals: false,
       // Query strings can contain contact details or form tokens.
-      page_location: window.location.origin + window.location.pathname,
+      page_location: analyticsLocation(),
       page_referrer: document.referrer.split(/[?#]/)[0],
       cookie_expires: 60 * 60 * 24 * 395
     });
